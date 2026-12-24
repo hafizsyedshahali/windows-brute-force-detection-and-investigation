@@ -32,28 +32,35 @@ Grouping by IP address misses guessing that is spread over several sources, and 
 - Five failures split three and two between accounts did not raise 100100, although they fell within about nine seconds.
 - Three failures, a 146-second gap, then two more did not raise it either.
 
-## Behaviour inferred from source code
+## Behaviour from source code and offline tests
 
-These points come from reading the Wazuh 4.14.11 analysis engine ([`eventinfo.c`](https://github.com/wazuh/wazuh/blob/v4.14.11/src/analysisd/eventinfo.c), [`analysisd.c`](https://github.com/wazuh/wazuh/blob/v4.14.11/src/analysisd/analysisd.c), [`rules_list.c`](https://github.com/wazuh/wazuh/blob/v4.14.11/src/analysisd/rules_list.c)). **None was tested in the lab.**
+These points come from reading the Wazuh 4.14.11 analysis engine ([`eventinfo.c`](https://github.com/wazuh/wazuh/blob/v4.14.11/src/analysisd/eventinfo.c), [`analysisd.c`](https://github.com/wazuh/wazuh/blob/v4.14.11/src/analysisd/analysisd.c), [`rules_list.c`](https://github.com/wazuh/wazuh/blob/v4.14.11/src/analysisd/rules_list.c)) and from running that code offline with simulated events. **None was tested on the live manager.**
 
 - **Correlation is per agent.** Events from other agents are skipped unless `global_frequency` is set. Guessing one domain account across many hosts would not add up.
 - **The window uses manager time.** Events delayed in the agent queue and delivered together could look like a burst. The companion project measured a backlog of 244.6 seconds.
-- **A success does not reset the count.** The search only looks at earlier 60122 events. The "two failures, then a success" test never came near the threshold, so it does not show this either way.
-- **Repeat alerts need new events.** After an alert, four more failures would stay at level 5 and the next would alert again.
+- **A success does not reset the count.** Four failures, a success and one more failure raised 100100 offline. The live "two failures, then a success" test never came near the threshold, so it does not show this either way.
+- **Repeat alerts need new events.** After an alert, four more failures stay at level 5 and the next one alerts again.
 - **Matching is case-sensitive.** `Admin` and `admin` count as two accounts.
 
 ### Interaction with rule 60204
 
-The intention was to add account-based correlation beside the built-in IP-based rule. The source suggests that **loading 100100 may stop 60204 from counting ordinary failed logons**:
+I meant the rule to add account-based correlation beside the built-in IP-based rule. Instead, **loading 100100 stops 60204 from counting ordinary failed logons**:
 
 1. `if_matched_sid` in rule 100100 gives rule 60122 its own event list (`OS_MarkID`). No stock 4.14.11 rule does this for 60122.
-2. When an alert is stored, the engine adds it to the rule's own list, *else if* there is none, to its group lists. 60122 events would then no longer reach the group list that 60204 reads.
+2. The engine stores each event in its rule's own list, *else if* there is none, in its group lists. Failures under 60122 no longer reach the group list that 60204 reads.
 
-If so, a slow attack, such as eight failures in 200 seconds from one address, would raise 60204 on a stock manager but nothing above level 5 with 100100 loaded.
+This is a [known limitation of Wazuh 4.x](https://github.com/wazuh/wazuh/issues/3291), closed as "won't fix". The maintainers' report does not mention these particular rules.
 
-**To check:** in the lab, make eight failures 20 seconds apart, once without rule 100100 and once with it. No 60-second window holds five failures, so only 60204 should be able to fire. Confirm that the account lockout threshold allows eight failures.
+To check its effect here, I compiled Wazuh's rule loader, matcher and correlation code and gave it the 4.14.11 rules, already decoded events and a simulated clock. It returned the same rule and level as the live manager for all 22 recorded events. The harness is not part of this repository.
 
-**Possible fix, also untested:** use `<if_matched_group>authentication_failed</if_matched_group>` in 100100 instead of `if_matched_sid`, so both rules read group lists. The published rule stays as it was in the lab.
+| Level 10 alert, offline | Stock rules | With 100100 | Candidate fix |
+|---|---|---|---|
+| 8 failures, 20 s apart, one account | 60204 | **None** | 60204 |
+| 8 accounts from one IP address, 5 s apart | 60204 | **None** | 60204 |
+| 5 failures in 60 s, one account | None | 100100 | 100100 |
+| 5 IP addresses against one account | None | 100100 | 100100 |
+
+**Candidate fix, not tested live:** in 100100, replace `<if_matched_sid>60122</if_matched_sid>` with `<if_matched_group>authentication_failed</if_matched_group>`, so both rules read group lists. It works only if no other loaded rule uses `if_matched_sid` with 60122. The published rule is unchanged, because it is the one the lab evidence belongs to.
 
 ## ATT&CK mapping
 
@@ -67,8 +74,8 @@ Production rates are unknown. Likely cases:
 |---|---|
 | Service, scheduled task or phone with an old password | False positive, often at regular intervals |
 | User mistyping after a password change | False positive |
-| Four or fewer failures per minute | Missed by 100100, and possibly by 60204 as described above |
-| Password spraying, a few guesses on many accounts | Missed by design; needs distinct accounts counted per source |
+| Four or fewer failures per minute | Missed by 100100, and also by 60204 while 100100 is loaded |
+| Password spraying, a few guesses on many accounts | Missed by 100100 by design. From one address, 60204 would catch it on a stock manager, but not with 100100 loaded |
 | Many sources, one account, one host | Should be detected; not tested |
 | Attempts on accounts that do not exist | Counted too, because 60122 matches every 4625. SubStatus `0xC0000064` tells them apart |
 

@@ -110,6 +110,7 @@ def analyze(evidence: Path, config: dict[str, Any]) -> tuple[dict, list[dict], l
                 "custom_alerts": len(custom),
                 "expected_custom_alerts": scenario["expected_custom_alerts"],
                 "result": "FAIL" if found else "PASS",
+                "note": scenario.get("note"),
             }
         )
         events += loaded.events

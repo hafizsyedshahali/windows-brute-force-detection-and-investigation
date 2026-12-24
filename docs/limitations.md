@@ -12,7 +12,7 @@
 - Whether the rule separates two domains with the same user name was not tested.
 - Separation between agents and between source addresses was not tested.
 - False-positive and false-negative rates in production are unknown.
-- Rule 100100 may stop built-in rule 60204 from counting these failures. This comes from [reading the source](detection-engineering.md#interaction-with-rule-60204) and has not been tested.
+- Rule 100100 stops built-in rule 60204 from counting these failures. This was [reproduced offline](detection-engineering.md#interaction-with-rule-60204) with Wazuh's engine code, not on the live manager.
 - The four-failure test probably ran before the rule was loaded.
 - Offline replay with `wazuh-logtest` did not reproduce the Windows decoding chain.
 

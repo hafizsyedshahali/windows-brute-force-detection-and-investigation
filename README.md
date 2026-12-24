@@ -11,7 +11,7 @@ Windows logs every failed logon, but one failure says little. I wrote a Wazuh ru
 | Result | Value |
 |---|---|
 | Five failures on one account | Level 10 alert on the fifth, 13.895 s after the first |
-| Scenarios below the threshold | 4, with no custom alert |
+| Valid negative tests | 3, with no custom alert. A fourth probably ran before the rule was loaded |
 | Wazuh alerts matched to native Windows records | 22 of 22 |
 | Original evidence files verified by SHA-256 | 33 of 33 |
 
@@ -62,7 +62,7 @@ flowchart LR
 
 It maps to MITRE ATT&CK [T1110.001, Password Guessing](https://attack.mitre.org/techniques/T1110/001/), under Credential Access. Full rule: [`detections/wazuh/`](detections/wazuh/100100-windows-password-guessing.xml).
 
-**Known risk:** while auditing the rule against Wazuh's source code, I found that loading it may stop built-in rule 60204 from counting the same failures, which would open a gap for slow attacks. This is not yet tested. The reasoning, a test plan and a possible fix are in [detection engineering](docs/detection-engineering.md#interaction-with-rule-60204).
+**Known defect:** loading this rule stops built-in rule 60204 from counting ordinary logon failures. Slow guessing and password spraying from one address then raise nothing above level 5. I reproduced this offline with Wazuh's own engine code; it is not yet confirmed on the live manager. **Do not deploy the rule as it is.** The cause and a candidate fix are in [detection engineering](docs/detection-engineering.md#interaction-with-rule-60204).
 
 ## Test results
 
@@ -114,13 +114,13 @@ The original files stay private and unmodified. Published copies use fixed pseud
 ## Lessons learned
 
 - **One alert can hold the same data in two shapes.** Wazuh nests the current event differently from the correlated ones, which broke my first script. See [troubleshooting](docs/troubleshooting.md).
-- **A new rule can affect old ones.** Testing only the rule I had written would not have shown the possible effect on 60204.
+- **A new rule can affect old ones.** Testing only the rule I had written would not have shown the effect on 60204.
 - **A quiet negative test may prove nothing.** Check that the rule was loaded when the test ran.
 - **Save the tool output, not just the conclusion.** My offline replay logs turned out to be blank lines.
 
 ## Next steps
 
-1. Test the interaction with rule 60204, and change the rule if it is confirmed.
+1. Confirm the effect on rule 60204 in the live lab, then test the candidate fix.
 2. Repeat the four-failure test with the rule loaded.
 3. Test remote logons, a second agent and accounts in a domain.
 4. Add a separate rule for password spraying.

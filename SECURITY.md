@@ -9,7 +9,7 @@ If you find a vulnerability in the code, or sensitive data that should not be he
 - The Python tool only reads evidence. It refuses to write inside the evidence directory, opens no network connections and takes no response actions.
 - Evidence is treated as untrusted input. Field values are escaped before they reach the Markdown report. The CSV output is not hardened against spreadsheet formulas, so import it as text if your evidence comes from an untrusted source.
 - Generate failed logons only on systems you own or are authorized to test. Check the account lockout policy first.
-- Test rule 100100 before relying on it. It may change how built-in rule 60204 behaves; see [detection engineering](docs/detection-engineering.md#interaction-with-rule-60204).
+- Do not deploy rule 100100 as published. In offline tests it stops built-in rule 60204 from detecting slow guessing and spraying; see [detection engineering](docs/detection-engineering.md#interaction-with-rule-60204).
 
 ## Data left out
 

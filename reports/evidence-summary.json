@@ -23,7 +23,8 @@
       "peak_failures_in_window": 4,
       "custom_alerts": 0,
       "expected_custom_alerts": 0,
-      "result": "PASS"
+      "result": "PASS",
+      "note": "Rule 100100 was probably not loaded yet, so this is not a valid negative test of it."
     },
     {
       "title": "Five failures, one account",
@@ -32,7 +33,8 @@
       "peak_failures_in_window": 5,
       "custom_alerts": 1,
       "expected_custom_alerts": 1,
-      "result": "PASS"
+      "result": "PASS",
+      "note": null
     },
     {
       "title": "Two failures, then a success",
@@ -41,7 +43,8 @@
       "peak_failures_in_window": 2,
       "custom_alerts": 0,
       "expected_custom_alerts": 0,
-      "result": "PASS"
+      "result": "PASS",
+      "note": null
     },
     {
       "title": "Three failures, gap, two failures",
@@ -50,7 +53,8 @@
       "peak_failures_in_window": 3,
       "custom_alerts": 0,
       "expected_custom_alerts": 0,
-      "result": "PASS"
+      "result": "PASS",
+      "note": null
     },
     {
       "title": "Five failures across two accounts",
@@ -59,7 +63,8 @@
       "peak_failures_in_window": 3,
       "custom_alerts": 0,
       "expected_custom_alerts": 0,
-      "result": "PASS"
+      "result": "PASS",
+      "note": null
     }
   ],
   "issues": []

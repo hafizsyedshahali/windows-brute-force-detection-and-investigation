@@ -12,7 +12,7 @@
 | Three failures, 146 s gap, two failures | 5 | 3 | No alert |
 | Five failures across two accounts | 5 | 3 | No alert |
 
-In every negative scenario, each failed-logon record has its own alert, and that alert is 60122. This is stronger than an empty search result.
+In the scenarios without a custom alert, each failed-logon record has its own alert, and that alert is 60122. This is stronger than an empty search result.
 
 **The four-failure test probably ran before the custom rule was loaded.** The `firedtimes` counter for 60122 reached 4 at 14:21 and was back at 1 by 14:39. Wazuh clears it when the hour changes or the manager restarts, and the hour had not changed. A restart to load the new rule is the likely reason. The better evidence for "four is not enough" is the positive test, where the first four failures stayed at level 5.
 
@@ -30,4 +30,4 @@ python3 -m unittest discover -s tests -t .
 
 The original 18 tests read finished report files. They catch changes in the results, but would still pass if the scripts were broken. The new suites run the code itself.
 
-None of these tests runs Wazuh. The live alert is the evidence that the rule works. CI checks that the rule file is well-formed XML, nothing more.
+None of these tests runs Wazuh, and none could have found the [effect on rule 60204](detection-engineering.md#interaction-with-rule-60204). The live alert is the evidence that the rule works. CI checks that the rule file is well-formed XML, nothing more.
