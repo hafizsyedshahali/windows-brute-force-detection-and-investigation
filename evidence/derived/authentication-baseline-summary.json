@@ -1,0 +1,24 @@
+{
+  "label": "Derived aggregate. The source rows are withheld for privacy.",
+  "first_record_local": "12/23/2026 2:13:50 PM",
+  "last_record_local": "12/24/2026 2:08:34 PM",
+  "records": 531,
+  "unique_record_ids": 531,
+  "by_event_id": {
+    "4624": 270,
+    "4625": 0,
+    "4672": 261
+  },
+  "successful_logons_by_logon_type": {
+    "0": 2,
+    "11": 4,
+    "2": 8,
+    "5": 254,
+    "7": 2
+  },
+  "profile_record_ids_match_baseline_4624": true,
+  "sources": {
+    "authentication-baseline.csv": "0369c3f9c336aecbb94c3073aecb864e3c3c812904838389993750890cc34bb3",
+    "login-profile.csv": "d2ccaf0b8eb804ac74eececb122594dc66e32640f6127b453cb5610875796896"
+  }
+}

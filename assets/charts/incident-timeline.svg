@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 336" width="880" height="336" role="img" aria-label="SOC-P02-001: five failures, one correlated alert" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif">
+<rect width="880" height="336" fill="#fff"/>
+<text x="24.0" y="32.0" text-anchor="start" font-size="17" fill="#191919" font-weight="600">SOC-P02-001: five failures, one correlated alert</text>
+<text x="24.0" y="54.0" text-anchor="start" font-size="13" fill="#666666" font-weight="400">Seconds since the first failed logon. Labels are Windows record IDs.</text>
+<line x1="150.0" y1="84.0" x2="150.0" y2="236.0" stroke="#e4e4e4" stroke-width="1"/>
+<text x="150.0" y="254.0" text-anchor="middle" font-size="12" fill="#666666" font-weight="400">0 s</text>
+<line x1="237.5" y1="84.0" x2="237.5" y2="236.0" stroke="#e4e4e4" stroke-width="1"/>
+<text x="237.5" y="254.0" text-anchor="middle" font-size="12" fill="#666666" font-weight="400">2 s</text>
+<line x1="325.0" y1="84.0" x2="325.0" y2="236.0" stroke="#e4e4e4" stroke-width="1"/>
+<text x="325.0" y="254.0" text-anchor="middle" font-size="12" fill="#666666" font-weight="400">4 s</text>
+<line x1="412.5" y1="84.0" x2="412.5" y2="236.0" stroke="#e4e4e4" stroke-width="1"/>
+<text x="412.5" y="254.0" text-anchor="middle" font-size="12" fill="#666666" font-weight="400">6 s</text>
+<line x1="500.0" y1="84.0" x2="500.0" y2="236.0" stroke="#e4e4e4" stroke-width="1"/>
+<text x="500.0" y="254.0" text-anchor="middle" font-size="12" fill="#666666" font-weight="400">8 s</text>
+<line x1="587.5" y1="84.0" x2="587.5" y2="236.0" stroke="#e4e4e4" stroke-width="1"/>
+<text x="587.5" y="254.0" text-anchor="middle" font-size="12" fill="#666666" font-weight="400">10 s</text>
+<line x1="675.0" y1="84.0" x2="675.0" y2="236.0" stroke="#e4e4e4" stroke-width="1"/>
+<text x="675.0" y="254.0" text-anchor="middle" font-size="12" fill="#666666" font-weight="400">12 s</text>
+<line x1="762.5" y1="84.0" x2="762.5" y2="236.0" stroke="#e4e4e4" stroke-width="1"/>
+<text x="762.5" y="254.0" text-anchor="middle" font-size="12" fill="#666666" font-weight="400">14 s</text>
+<line x1="850.0" y1="84.0" x2="850.0" y2="236.0" stroke="#e4e4e4" stroke-width="1"/>
+<text x="850.0" y="254.0" text-anchor="middle" font-size="12" fill="#666666" font-weight="400">16 s</text>
+<text x="24.0" y="114.0" text-anchor="start" font-size="13" fill="#191919" font-weight="400">Windows event</text>
+<text x="24.0" y="214.0" text-anchor="start" font-size="13" fill="#191919" font-weight="400">Wazuh alert</text>
+<line x1="150.0" y1="110.0" x2="194.8" y2="210.0" stroke="#b5b5b5" stroke-width="1.5"/>
+<circle cx="150.0" cy="110.0" r="6" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<circle cx="194.8" cy="210.0" r="6" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<text x="150.0" y="96.0" text-anchor="middle" font-size="12" fill="#191919" font-weight="400">102970</text>
+<line x1="382.1" y1="110.0" x2="442.6" y2="210.0" stroke="#b5b5b5" stroke-width="1.5"/>
+<circle cx="382.1" cy="110.0" r="6" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<circle cx="442.6" cy="210.0" r="6" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<text x="382.1" y="96.0" text-anchor="middle" font-size="12" fill="#191919" font-weight="400">103056</text>
+<line x1="509.2" y1="110.0" x2="529.3" y2="210.0" stroke="#b5b5b5" stroke-width="1.5"/>
+<circle cx="509.2" cy="110.0" r="6" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<circle cx="529.3" cy="210.0" r="6" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<text x="509.2" y="96.0" text-anchor="middle" font-size="12" fill="#191919" font-weight="400">103060</text>
+<line x1="639.5" y1="110.0" x2="686.3" y2="210.0" stroke="#b5b5b5" stroke-width="1.5"/>
+<circle cx="639.5" cy="110.0" r="6" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<circle cx="686.3" cy="210.0" r="6" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<text x="639.5" y="96.0" text-anchor="middle" font-size="12" fill="#191919" font-weight="400">103061</text>
+<line x1="757.9" y1="110.0" x2="802.5" y2="210.0" stroke="#b5b5b5" stroke-width="1.5"/>
+<circle cx="757.9" cy="110.0" r="6" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<polygon points="802.5,201.0 811.5,210.0 802.5,219.0 793.5,210.0" fill="#f47230" stroke="#fff" stroke-width="2"/>
+<text x="757.9" y="96.0" text-anchor="middle" font-size="12" fill="#191919" font-weight="400">103062</text>
+<circle cx="156.0" cy="284.0" r="6" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<text x="170.0" y="288.0" text-anchor="start" font-size="13" fill="#191919" font-weight="400">Failed logon, rule 60122 (level 5)</text>
+<polygon points="420.0,275.0 429.0,284.0 420.0,293.0 411.0,284.0" fill="#f47230" stroke="#fff" stroke-width="2"/>
+<text x="436.0" y="288.0" text-anchor="start" font-size="13" fill="#191919" font-weight="400">Custom rule 100100 (level 10)</text>
+<text x="24.0" y="316.0" text-anchor="start" font-size="13" fill="#666666" font-weight="400">Source events span 13.895 s; manager alerts span 13.892 s. Sloped lines show ingestion latency.</text>
+</svg>

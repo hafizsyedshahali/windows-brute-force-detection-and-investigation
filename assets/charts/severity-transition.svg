@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 308" width="680" height="308" role="img" aria-label="The fifth failure raises the level from 5 to 10" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif">
+<rect width="680" height="308" fill="#fff"/>
+<text x="24.0" y="32.0" text-anchor="start" font-size="17" fill="#191919" font-weight="600">The fifth failure raises the level from 5 to 10</text>
+<text x="24.0" y="54.0" text-anchor="start" font-size="13" fill="#666666" font-weight="400">Wazuh alert level for each consecutive failed logon</text>
+<line x1="80.0" y1="250.0" x2="640.0" y2="250.0" stroke="#e4e4e4" stroke-width="1"/>
+<text x="68.0" y="254.0" text-anchor="end" font-size="12" fill="#666666" font-weight="400">0</text>
+<line x1="80.0" y1="170.0" x2="640.0" y2="170.0" stroke="#e4e4e4" stroke-width="1"/>
+<text x="68.0" y="174.0" text-anchor="end" font-size="12" fill="#666666" font-weight="400">5</text>
+<line x1="80.0" y1="90.0" x2="640.0" y2="90.0" stroke="#e4e4e4" stroke-width="1"/>
+<text x="68.0" y="94.0" text-anchor="end" font-size="12" fill="#666666" font-weight="400">10</text>
+<path d="M133 250V174q0 -4 4 -4h16q4 0 4 4V250z" fill="#257de0"/>
+<text x="145.0" y="162.0" text-anchor="middle" font-size="13" fill="#191919" font-weight="600">5</text>
+<text x="145.0" y="270.0" text-anchor="middle" font-size="12" fill="#191919" font-weight="400">Failure 1</text>
+<text x="145.0" y="287.0" text-anchor="middle" font-size="12" fill="#666666" font-weight="400">rule 60122</text>
+<path d="M238 250V174q0 -4 4 -4h16q4 0 4 4V250z" fill="#257de0"/>
+<text x="250.0" y="162.0" text-anchor="middle" font-size="13" fill="#191919" font-weight="600">5</text>
+<text x="250.0" y="270.0" text-anchor="middle" font-size="12" fill="#191919" font-weight="400">Failure 2</text>
+<text x="250.0" y="287.0" text-anchor="middle" font-size="12" fill="#666666" font-weight="400">rule 60122</text>
+<path d="M343 250V174q0 -4 4 -4h16q4 0 4 4V250z" fill="#257de0"/>
+<text x="355.0" y="162.0" text-anchor="middle" font-size="13" fill="#191919" font-weight="600">5</text>
+<text x="355.0" y="270.0" text-anchor="middle" font-size="12" fill="#191919" font-weight="400">Failure 3</text>
+<text x="355.0" y="287.0" text-anchor="middle" font-size="12" fill="#666666" font-weight="400">rule 60122</text>
+<path d="M448 250V174q0 -4 4 -4h16q4 0 4 4V250z" fill="#257de0"/>
+<text x="460.0" y="162.0" text-anchor="middle" font-size="13" fill="#191919" font-weight="600">5</text>
+<text x="460.0" y="270.0" text-anchor="middle" font-size="12" fill="#191919" font-weight="400">Failure 4</text>
+<text x="460.0" y="287.0" text-anchor="middle" font-size="12" fill="#666666" font-weight="400">rule 60122</text>
+<path d="M553 250V94q0 -4 4 -4h16q4 0 4 4V250z" fill="#f47230"/>
+<text x="565.0" y="82.0" text-anchor="middle" font-size="13" fill="#191919" font-weight="600">10</text>
+<text x="565.0" y="270.0" text-anchor="middle" font-size="12" fill="#191919" font-weight="400">Failure 5</text>
+<text x="565.0" y="287.0" text-anchor="middle" font-size="12" fill="#666666" font-weight="400">rule 100100</text>
+</svg>

@@ -1,0 +1,47 @@
+{
+  "incident_prefix": "SOC-P02",
+  "windows_utc_offset": "+05:00",
+  "rule": {
+    "rule_id": "100100",
+    "event_id": "4625",
+    "frequency": 5,
+    "timeframe_seconds": 60
+  },
+  "scenarios": [
+    {
+      "title": "Four failures, initial detection test",
+      "alerts": "wazuh/initial-failed-login-alerts.json",
+      "windows_csv": "windows/failed-login-evidence.csv",
+      "expected_records": 4,
+      "expected_custom_alerts": 0
+    },
+    {
+      "title": "Five failures, one account",
+      "alerts": "wazuh/live-correlation-alerts.json",
+      "windows_csv": "windows/live-correlation-windows-evidence.csv",
+      "expected_records": 5,
+      "expected_custom_alerts": 1
+    },
+    {
+      "title": "Two failures, then a success",
+      "alerts": "wazuh/negative-test-recovery.json",
+      "windows_csv": "windows/negative-test-recovery.csv",
+      "expected_records": 3,
+      "expected_custom_alerts": 0
+    },
+    {
+      "title": "Three failures, gap, two failures",
+      "alerts": "wazuh/timeframe-isolation-test.json",
+      "windows_csv": "windows/timeframe-isolation-test.csv",
+      "expected_records": 5,
+      "expected_custom_alerts": 0
+    },
+    {
+      "title": "Five failures across two accounts",
+      "alerts": "wazuh/username-isolation-test.json",
+      "windows_csv": "windows/username-isolation-test.csv",
+      "expected_records": 5,
+      "expected_custom_alerts": 0
+    }
+  ]
+}

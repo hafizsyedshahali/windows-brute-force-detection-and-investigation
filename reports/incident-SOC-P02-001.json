@@ -1,0 +1,200 @@
+{
+  "incident_id": "SOC-P02-001",
+  "classification": "Potential Password Guessing",
+  "endpoint": "lab-win-01",
+  "agent_id": "002",
+  "username": "SOC-Lab-Test",
+  "domain": "LAB-WIN-01",
+  "source_ip": "127.0.0.1",
+  "logon_type": "2",
+  "rule_id": "100100",
+  "wazuh_severity": 10,
+  "mitre": {
+    "id": [
+      "T1110.001"
+    ],
+    "tactic": [
+      "Credential Access"
+    ],
+    "technique": [
+      "Password Guessing"
+    ]
+  },
+  "correlated_failures": 5,
+  "record_ids": [
+    "102970",
+    "103056",
+    "103060",
+    "103061",
+    "103062"
+  ],
+  "source_event_duration_seconds": 13.895,
+  "manager_alert_duration_seconds": 13.892,
+  "validation": {
+    "expected_event_count": true,
+    "unique_record_ids": true,
+    "all_records_reconciled": true,
+    "same_account_and_domain": true,
+    "all_failed_authentications": true,
+    "within_timeframe": true
+  },
+  "result": "PASS",
+  "issues": [],
+  "timeline": [
+    {
+      "scenario": "live-correlation-alerts.json",
+      "record_id": "102970",
+      "event_id": "4625",
+      "channel": "Security",
+      "agent_id": "002",
+      "endpoint": "lab-win-01",
+      "username": "SOC-Lab-Test",
+      "domain": "LAB-WIN-01",
+      "source_ip": "127.0.0.1",
+      "logon_type": "2",
+      "status": "0xc000006d",
+      "substatus": "0xc000006a",
+      "event_time_utc": "2026-12-24T09:39:52.829Z",
+      "alert_time_utc": "2026-12-24T09:39:53.852Z",
+      "latency_seconds": 1.022,
+      "rule_id": "60122",
+      "severity": 5,
+      "description": "Logon Failure - Unknown user or bad password",
+      "mitre": {
+        "id": [
+          "T1531"
+        ],
+        "tactic": [
+          "Impact"
+        ],
+        "technique": [
+          "Account Access Removal"
+        ]
+      }
+    },
+    {
+      "scenario": "live-correlation-alerts.json",
+      "record_id": "103056",
+      "event_id": "4625",
+      "channel": "Security",
+      "agent_id": "002",
+      "endpoint": "lab-win-01",
+      "username": "SOC-Lab-Test",
+      "domain": "LAB-WIN-01",
+      "source_ip": "127.0.0.1",
+      "logon_type": "2",
+      "status": "0xc000006d",
+      "substatus": "0xc000006a",
+      "event_time_utc": "2026-12-24T09:39:58.135Z",
+      "alert_time_utc": "2026-12-24T09:39:59.516Z",
+      "latency_seconds": 1.38,
+      "rule_id": "60122",
+      "severity": 5,
+      "description": "Logon Failure - Unknown user or bad password",
+      "mitre": {
+        "id": [
+          "T1531"
+        ],
+        "tactic": [
+          "Impact"
+        ],
+        "technique": [
+          "Account Access Removal"
+        ]
+      }
+    },
+    {
+      "scenario": "live-correlation-alerts.json",
+      "record_id": "103060",
+      "event_id": "4625",
+      "channel": "Security",
+      "agent_id": "002",
+      "endpoint": "lab-win-01",
+      "username": "SOC-Lab-Test",
+      "domain": "LAB-WIN-01",
+      "source_ip": "127.0.0.1",
+      "logon_type": "2",
+      "status": "0xc000006d",
+      "substatus": "0xc000006a",
+      "event_time_utc": "2026-12-24T09:40:01.039Z",
+      "alert_time_utc": "2026-12-24T09:40:01.498Z",
+      "latency_seconds": 0.458,
+      "rule_id": "60122",
+      "severity": 5,
+      "description": "Logon Failure - Unknown user or bad password",
+      "mitre": {
+        "id": [
+          "T1531"
+        ],
+        "tactic": [
+          "Impact"
+        ],
+        "technique": [
+          "Account Access Removal"
+        ]
+      }
+    },
+    {
+      "scenario": "live-correlation-alerts.json",
+      "record_id": "103061",
+      "event_id": "4625",
+      "channel": "Security",
+      "agent_id": "002",
+      "endpoint": "lab-win-01",
+      "username": "SOC-Lab-Test",
+      "domain": "LAB-WIN-01",
+      "source_ip": "127.0.0.1",
+      "logon_type": "2",
+      "status": "0xc000006d",
+      "substatus": "0xc000006a",
+      "event_time_utc": "2026-12-24T09:40:04.017Z",
+      "alert_time_utc": "2026-12-24T09:40:05.087Z",
+      "latency_seconds": 1.069,
+      "rule_id": "60122",
+      "severity": 5,
+      "description": "Logon Failure - Unknown user or bad password",
+      "mitre": {
+        "id": [
+          "T1531"
+        ],
+        "tactic": [
+          "Impact"
+        ],
+        "technique": [
+          "Account Access Removal"
+        ]
+      }
+    },
+    {
+      "scenario": "live-correlation-alerts.json",
+      "record_id": "103062",
+      "event_id": "4625",
+      "channel": "Security",
+      "agent_id": "002",
+      "endpoint": "lab-win-01",
+      "username": "SOC-Lab-Test",
+      "domain": "LAB-WIN-01",
+      "source_ip": "127.0.0.1",
+      "logon_type": "2",
+      "status": "0xc000006d",
+      "substatus": "0xc000006a",
+      "event_time_utc": "2026-12-24T09:40:06.724Z",
+      "alert_time_utc": "2026-12-24T09:40:07.744Z",
+      "latency_seconds": 1.02,
+      "rule_id": "100100",
+      "severity": 10,
+      "description": "Potential Windows password guessing: repeated authentication failures targeting SOC-Lab-Test",
+      "mitre": {
+        "id": [
+          "T1110.001"
+        ],
+        "tactic": [
+          "Credential Access"
+        ],
+        "technique": [
+          "Password Guessing"
+        ]
+      }
+    }
+  ]
+}

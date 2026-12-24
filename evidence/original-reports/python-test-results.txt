@@ -1,0 +1,23 @@
+test_alert_severity (test_investigation.TestInvestigation.test_alert_severity) ... ok
+test_correlated_failures (test_investigation.TestInvestigation.test_correlated_failures) ... ok
+test_correlation_timeframe (test_investigation.TestInvestigation.test_correlation_timeframe) ... ok
+test_csv_timeline (test_investigation.TestInvestigation.test_csv_timeline) ... ok
+test_custom_alert_count (test_investigation.TestInvestigation.test_custom_alert_count) ... ok
+test_custom_rule (test_investigation.TestInvestigation.test_custom_rule) ... ok
+test_expected_record_ids (test_investigation.TestInvestigation.test_expected_record_ids) ... ok
+test_failed_logins (test_investigation.TestInvestigation.test_failed_logins) ... ok
+test_markdown_report (test_investigation.TestInvestigation.test_markdown_report) ... ok
+test_mitre_mapping (test_investigation.TestInvestigation.test_mitre_mapping) ... ok
+test_negative_scenarios (test_investigation.TestInvestigation.test_negative_scenarios) ... ok
+test_no_duplicates (test_investigation.TestInvestigation.test_no_duplicates) ... ok
+test_no_parsing_errors (test_investigation.TestInvestigation.test_no_parsing_errors) ... ok
+test_successful_logins (test_investigation.TestInvestigation.test_successful_logins) ... ok
+test_total_events (test_investigation.TestInvestigation.test_total_events) ... ok
+test_unique_record_ids (test_investigation.TestInvestigation.test_unique_record_ids) ... ok
+test_username_isolation (test_investigation.TestInvestigation.test_username_isolation) ... ok
+test_validation_checks (test_investigation.TestInvestigation.test_validation_checks) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.000s
+
+OK

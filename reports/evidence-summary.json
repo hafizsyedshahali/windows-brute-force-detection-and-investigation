@@ -1,0 +1,66 @@
+{
+  "result": "PASS",
+  "unique_events": 22,
+  "failed_logins": 21,
+  "successful_logins": 1,
+  "custom_alerts": 1,
+  "duplicates": 0,
+  "native_windows_records": 22,
+  "rules": {
+    "100100": 1,
+    "60118": 1,
+    "60122": 20
+  },
+  "usernames": {
+    "SOC-Lab-Test": 20,
+    "SOC-Lab-Test02": 2
+  },
+  "scenarios": [
+    {
+      "title": "Four failures, initial detection test",
+      "source": "initial-failed-login-alerts.json",
+      "events": 4,
+      "peak_failures_in_window": 4,
+      "custom_alerts": 0,
+      "expected_custom_alerts": 0,
+      "result": "PASS"
+    },
+    {
+      "title": "Five failures, one account",
+      "source": "live-correlation-alerts.json",
+      "events": 5,
+      "peak_failures_in_window": 5,
+      "custom_alerts": 1,
+      "expected_custom_alerts": 1,
+      "result": "PASS"
+    },
+    {
+      "title": "Two failures, then a success",
+      "source": "negative-test-recovery.json",
+      "events": 3,
+      "peak_failures_in_window": 2,
+      "custom_alerts": 0,
+      "expected_custom_alerts": 0,
+      "result": "PASS"
+    },
+    {
+      "title": "Three failures, gap, two failures",
+      "source": "timeframe-isolation-test.json",
+      "events": 5,
+      "peak_failures_in_window": 3,
+      "custom_alerts": 0,
+      "expected_custom_alerts": 0,
+      "result": "PASS"
+    },
+    {
+      "title": "Five failures across two accounts",
+      "source": "username-isolation-test.json",
+      "events": 5,
+      "peak_failures_in_window": 3,
+      "custom_alerts": 0,
+      "expected_custom_alerts": 0,
+      "result": "PASS"
+    }
+  ],
+  "issues": []
+}

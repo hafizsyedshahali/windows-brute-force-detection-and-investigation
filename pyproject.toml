@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bruteforce-investigator"
+description = "Read-only reconstruction of Windows password-guessing incidents from Wazuh alerts"
+readme = "README.md"
+# datetime.fromisoformat() accepts "+0500", "Z" and 7-digit fractions only since 3.11.
+requires-python = ">=3.11"
+license = "MIT"
+authors = [{ name = "Hafiz Syed Shah Ali" }]
+dynamic = ["version"]
+dependencies = []
+
+[project.urls]
+Portfolio = "https://shahali.dev"
+
+[project.scripts]
+bruteforce-investigator = "bruteforce_investigator.cli:main"
+
+[tool.setuptools.dynamic]
+version = { attr = "bruteforce_investigator.__version__" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+# Hashed laboratory originals: never reformat.
+extend-exclude = ["scripts/original", "tests/original"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S", "PTH", "SIM"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S603"]
+"scripts/check_docs.py" = ["S314"]
