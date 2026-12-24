@@ -28,6 +28,8 @@ Grouping by IP address misses guessing that is spread over several sources, and 
 
 ## Behaviour seen in the lab
 
+All of these results come from the original rule.
+
 - The first four failures raised 60122. The fifth raised 100100, with the previous four in `previous_output`.
 - Five failures split three and two between accounts did not raise 100100, although they fell within about nine seconds.
 - Three failures, a 146-second gap, then two more did not raise it either.
@@ -44,23 +46,28 @@ These points come from reading the Wazuh 4.14.11 analysis engine ([`eventinfo.c`
 
 ### Interaction with rule 60204
 
-I meant the rule to add account-based correlation beside the built-in IP-based rule. Instead, **loading 100100 stops 60204 from counting ordinary failed logons**:
+I meant the rule to add account-based correlation beside the built-in IP-based rule. Instead, **the original version stops 60204 from counting ordinary failed logons**:
 
-1. `if_matched_sid` in rule 100100 gives rule 60122 its own event list (`OS_MarkID`). No stock 4.14.11 rule does this for 60122.
+1. `if_matched_sid` in the original rule gives rule 60122 its own event list (`OS_MarkID`). No stock 4.14.11 rule does this for 60122.
 2. The engine stores each event in its rule's own list, *else if* there is none, in its group lists. Failures under 60122 no longer reach the group list that 60204 reads.
 
 This is a [known limitation of Wazuh 4.x](https://github.com/wazuh/wazuh/issues/3291), closed as "won't fix". The maintainers' report does not mention these particular rules.
 
 To check its effect here, I compiled Wazuh's rule loader, matcher and correlation code and gave it the 4.14.11 rules, already decoded events and a simulated clock. It returned the same rule and level as the live manager for all 22 recorded events. The harness is not part of this repository.
 
-| Level 10 alert, offline | Stock rules | With 100100 | Candidate fix |
+| Level 10 alert, offline | Stock rules | Original 100100 | Recommended 100100 |
 |---|---|---|---|
 | 8 failures, 20 s apart, one account | 60204 | **None** | 60204 |
 | 8 accounts from one IP address, 5 s apart | 60204 | **None** | 60204 |
 | 5 failures in 60 s, one account | None | 100100 | 100100 |
 | 5 IP addresses against one account | None | 100100 | 100100 |
 
-**Candidate fix, not tested live:** in 100100, replace `<if_matched_sid>60122</if_matched_sid>` with `<if_matched_group>authentication_failed</if_matched_group>`, so both rules read group lists. It works only if no other loaded rule uses `if_matched_sid` with 60122. The published rule is unchanged, because it is the one the lab evidence belongs to.
+**Correction:** the [recommended rule](../detections/wazuh/README.md) replaces `<if_matched_sid>60122</if_matched_sid>` with `<if_matched_group>authentication_failed</if_matched_group>`, so both rules read group lists.
+
+- It works only if no other loaded rule uses `if_matched_sid` with 60122.
+- One event raises one alert, so the two rules can still delay each other. In 7,500 random offline streams, every stock 60204 alert had a level 10 alert on the same agent within the previous 240 seconds, but in 2.7% of cases none named the same address. The original rule left 77% with no level 10 alert at all. The streams are synthetic, so these are not real-world rates.
+
+**Pending:** a live A/B/C comparison of stock rules, the original rule and the recommended rule. Until then, the regression and the correction are offline results.
 
 ## ATT&CK mapping
 
@@ -74,8 +81,8 @@ Production rates are unknown. Likely cases:
 |---|---|
 | Service, scheduled task or phone with an old password | False positive, often at regular intervals |
 | User mistyping after a password change | False positive |
-| Four or fewer failures per minute | Missed by 100100, and also by 60204 while 100100 is loaded |
-| Password spraying, a few guesses on many accounts | Missed by 100100 by design. From one address, 60204 would catch it on a stock manager, but not with 100100 loaded |
+| Four or fewer failures per minute | Missed by 100100. 60204 catches eight in 240 s from one address, unless the original 100100 is loaded |
+| Password spraying, a few guesses on many accounts | Missed by 100100 by design. From one address, 60204 can catch it, unless the original 100100 is loaded |
 | Many sources, one account, one host | Should be detected; not tested |
 | Attempts on accounts that do not exist | Counted too, because 60122 matches every 4625. SubStatus `0xC0000064` tells them apart |
 

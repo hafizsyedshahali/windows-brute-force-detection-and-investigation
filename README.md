@@ -53,7 +53,7 @@ flowchart LR
 
 ```xml
 <rule id="100100" level="10" frequency="5" timeframe="60">
-  <if_matched_sid>60122</if_matched_sid>
+  <if_matched_group>authentication_failed</if_matched_group>
   <field name="win.system.eventID">^4625$</field>
   <same_field>win.eventdata.targetUserName</same_field>
   <same_field>win.eventdata.targetDomainName</same_field>
@@ -62,7 +62,17 @@ flowchart LR
 
 It maps to MITRE ATT&CK [T1110.001, Password Guessing](https://attack.mitre.org/techniques/T1110/001/), under Credential Access. Full rule: [`detections/wazuh/`](detections/wazuh/100100-windows-password-guessing.xml).
 
-**Known defect:** loading this rule stops built-in rule 60204 from counting ordinary logon failures. Slow guessing and password spraying from one address then raise nothing above level 5. I reproduced this offline with Wazuh's own engine code; it is not yet confirmed on the live manager. **Do not deploy the rule as it is.** The cause and a candidate fix are in [detection engineering](docs/detection-engineering.md#interaction-with-rule-60204).
+### A regression found and corrected
+
+The rule I tested live used `if_matched_sid` with rule 60122. That stops built-in rule 60204 from counting ordinary logon failures, so slow guessing and password spraying from one address raise nothing above level 5. The version above fixes this by changing one line.
+
+| Status | |
+|---|---|
+| Regression | Confirmed offline with Wazuh 4.14.11 engine code |
+| Corrected rule | Works in the same offline tests |
+| Live A/B/C test on the manager | **Pending** |
+
+All live results below come from the original rule, which is [kept as evidence and must not be deployed](detections/wazuh/README.md). The cause and the test results are in [detection engineering](docs/detection-engineering.md#interaction-with-rule-60204).
 
 ## Test results
 
@@ -99,7 +109,7 @@ On Windows PowerShell, set `$env:PYTHONPATH = "src"` first, use `python`, and pu
 
 | Path | Content |
 |---|---|
-| `detections/wazuh/` | The custom rule, exactly as recorded in the lab |
+| `detections/wazuh/` | The recommended rule, and the original lab rule as historical evidence |
 | `src/bruteforce_investigator/` | Investigation package |
 | `scripts/` | Evidence, documentation and chart tools; unmodified lab scripts in `original/` |
 | `tests/` | Synthetic, evidence and original regression tests |
@@ -120,7 +130,7 @@ The original files stay private and unmodified. Published copies use fixed pseud
 
 ## Next steps
 
-1. Confirm the effect on rule 60204 in the live lab, then test the candidate fix.
+1. Run the live A/B/C test: stock rules, original rule, corrected rule.
 2. Repeat the four-failure test with the rule loaded.
 3. Test remote logons, a second agent and accounts in a domain.
 4. Add a separate rule for password spraying.

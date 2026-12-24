@@ -68,5 +68,19 @@ class PublishedEvidence(unittest.TestCase):
         self.assertEqual(base["successful_logons_by_logon_type"]["5"], 254)
 
 
+class DetectionRules(unittest.TestCase):
+    """Checks rule text only. Wazuh is not executed."""
+
+    def test_recommended_rule_fixes_only_the_correlation_source(self):
+        rules = ROOT / "detections/wazuh"
+        original = (rules / "historical/DO-NOT-DEPLOY-100100-original.xml").read_text("utf-8")
+        recommended = (rules / "100100-windows-password-guessing.xml").read_text("utf-8")
+        body = recommended.split("-->\n", 1)[1]
+        bad = "<if_matched_sid>60122</if_matched_sid>"
+        good = "<if_matched_group>authentication_failed</if_matched_group>"
+        self.assertNotIn(bad, body)
+        self.assertEqual(original.replace(bad, good), body)
+
+
 if __name__ == "__main__":
     unittest.main()

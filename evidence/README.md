@@ -10,6 +10,8 @@ All evidence comes from one authorized home-lab session on 24 December 2026.
 | `original-reports/` | Derived | Output of the original lab scripts |
 | `provenance/` | Metadata | Provenance map and public hash manifest |
 
+The original lab rule is in `detections/wazuh/historical/`. The recommended rule was written afterwards and is not evidence.
+
 Synthetic test input is kept apart, in `tests/fixtures/`.
 
 ## Provenance and verification

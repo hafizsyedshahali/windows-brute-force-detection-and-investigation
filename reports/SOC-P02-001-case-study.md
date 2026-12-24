@@ -73,4 +73,5 @@ Three valid negative tests did not raise rule 100100. A fourth scenario, with fo
 
 ## Limits of this conclusion
 
+The alert came from the original version of rule 100100, which has since been [replaced](../detections/wazuh/README.md).
 The evidence is a selection from a single-host lab. It does not demonstrate a remote attack or a compromise. See [limitations](../docs/limitations.md).

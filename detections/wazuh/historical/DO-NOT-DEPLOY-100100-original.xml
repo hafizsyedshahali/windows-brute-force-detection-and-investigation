@@ -1,0 +1,15 @@
+<group name="local,windows,windows_security,">
+
+  <rule id="100100" level="10" frequency="5" timeframe="60">
+    <if_matched_sid>60122</if_matched_sid>
+    <field name="win.system.eventID">^4625$</field>
+    <same_field>win.eventdata.targetUserName</same_field>
+    <same_field>win.eventdata.targetDomainName</same_field>
+    <description>Potential Windows password guessing: repeated authentication failures targeting $(win.eventdata.targetUserName)</description>
+    <mitre>
+      <id>T1110.001</id>
+    </mitre>
+    <group>authentication_failures,brute_force,password_guessing,</group>
+  </rule>
+
+</group>

@@ -1,5 +1,7 @@
 # Testing and validation
 
+All live results on this page come from the original lab rule. See [Wazuh rule 100100](../detections/wazuh/README.md) for the recommended version.
+
 ## Detection scenarios
 
 ![Five scenarios on a time axis; only the one with five failures on one account triggers rule 100100](../assets/charts/detection-test-matrix.svg)
@@ -30,4 +32,4 @@ python3 -m unittest discover -s tests -t .
 
 The original 18 tests read finished report files. They catch changes in the results, but would still pass if the scripts were broken. The new suites run the code itself.
 
-None of these tests runs Wazuh, and none could have found the [effect on rule 60204](detection-engineering.md#interaction-with-rule-60204). The live alert is the evidence that the rule works. CI checks that the rule file is well-formed XML, nothing more.
+None of these tests runs Wazuh, and none could have found the [effect on rule 60204](detection-engineering.md#interaction-with-rule-60204). The live alert is the evidence that the original rule works. The recommended rule has been checked offline only. CI checks that the rule file is well-formed XML, nothing more.

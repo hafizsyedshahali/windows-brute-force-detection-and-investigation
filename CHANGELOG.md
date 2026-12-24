@@ -4,10 +4,11 @@
 
 First public version.
 
-- Custom Wazuh rule 100100, exactly as recorded in the lab evidence.
+- Custom Wazuh rule 100100, corrected after an offline regression test. Live validation is pending.
+- The original lab rule, kept byte for byte as historical evidence. Do not deploy it.
 - Sanitized evidence with a provenance map and public SHA-256 manifest.
 - `bruteforce_investigator` package, a rewrite of the three lab scripts. The originals are kept unmodified in `scripts/original/`.
-- Known defect: rule 100100 suppresses built-in rule 60204. See [detection engineering](docs/detection-engineering.md#interaction-with-rule-60204).
+- The original rule suppresses built-in rule 60204. See [detection engineering](docs/detection-engineering.md#interaction-with-rule-60204).
 - Tests on synthetic input, on the published evidence, and of the original pipeline.
 
 ### Changed from the lab scripts

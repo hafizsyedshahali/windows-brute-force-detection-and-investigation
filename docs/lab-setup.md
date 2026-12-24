@@ -14,7 +14,7 @@ The exact commands used in the lab were not kept. These steps are a guide for yo
 
 1. Run `net accounts` and check the lockout threshold. The tests need at least five consecutive failures.
 2. Confirm that failed logons are audited: `auditpol /get /subcategory:"Logon"`.
-3. Copy the rule from [`detections/wazuh/`](../detections/wazuh/100100-windows-password-guessing.xml) to `/var/ossec/etc/rules/` on the manager. Make sure ID 100100 is free.
+3. Copy the rule from [`detections/wazuh/`](../detections/wazuh/100100-windows-password-guessing.xml) to `/var/ossec/etc/rules/` on the manager. Make sure ID 100100 is free, and that no other rule uses `if_matched_sid` with 60122. The lab itself used the [original rule](../detections/wazuh/README.md), which should not be deployed.
 4. Check the configuration with `/var/ossec/bin/wazuh-analysisd -t`, then restart the manager.
 5. At the Windows sign-in screen, enter a wrong password five times within 60 seconds for the test account.
 6. Export the events on the endpoint:
