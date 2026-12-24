@@ -62,6 +62,10 @@ def markdown(summary: dict[str, Any], incidents: list[dict[str, Any]], generated
         [[s["title"], s["events"], s["peak_failures_in_window"], s["custom_alerts"],
           s["expected_custom_alerts"], s["result"]] for s in summary["scenarios"]],
     )  # fmt: skip
+    lines += ["PASS means that the evidence matches the expected counts, not that Wazuh was tested.", ""]
+    for s in summary["scenarios"]:
+        if s.get("note"):
+            lines += [f'Note on "{_cell(s["title"])}": {_cell(s["note"])}', ""]
     for incident in incidents:
         lines += [f"## Incident {_cell(incident['incident_id'])}: {incident['result']}", ""]
         mitre = incident["mitre"]

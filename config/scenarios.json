@@ -10,6 +10,7 @@
   "scenarios": [
     {
       "title": "Four failures, initial detection test",
+      "note": "Rule 100100 was probably not loaded yet, so this is not a valid negative test of it.",
       "alerts": "wazuh/initial-failed-login-alerts.json",
       "windows_csv": "windows/failed-login-evidence.csv",
       "expected_records": 4,

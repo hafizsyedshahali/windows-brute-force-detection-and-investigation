@@ -27,4 +27,4 @@ The exact commands used in the lab were not kept. These steps are a guide for yo
 
 7. Export the matching lines from `/var/ossec/logs/alerts/alerts.json`, adjust `config/scenarios.json` (including `windows_utc_offset`), and run the tool.
 
-Repeat with the negative scenarios, and with the 60204 check described in [detection engineering](detection-engineering.md#interaction-with-rule-60204).
+Repeat with the negative scenarios, and with the live check of 60204 described in [detection engineering](detection-engineering.md#interaction-with-rule-60204).

@@ -53,6 +53,9 @@ class PublishedEvidence(unittest.TestCase):
             [(4, 0), (5, 1), (2, 0), (3, 0), (3, 0)],
         )
 
+    def test_unverified_scenario_is_flagged_in_the_report(self):
+        self.assertIn("probably not loaded", (self.out / "evidence-report.md").read_text("utf-8"))
+
     def test_committed_reports_are_current(self):
         for path in self.out.iterdir():
             with self.subTest(path.name):

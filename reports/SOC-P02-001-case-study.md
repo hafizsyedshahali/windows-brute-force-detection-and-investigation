@@ -56,7 +56,7 @@ In production, a success five minutes after this alert would be the most importa
 
 ## Negative tests
 
-None of the other four scenarios raised rule 100100. Details and one important caveat are in [testing and validation](../docs/testing-and-validation.md).
+Three valid negative tests did not raise rule 100100. A fourth scenario, with four failures, probably ran before the rule was loaded. Details are in [testing and validation](../docs/testing-and-validation.md).
 
 ## Response
 
