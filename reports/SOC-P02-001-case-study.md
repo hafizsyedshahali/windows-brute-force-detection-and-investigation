@@ -6,7 +6,7 @@
 | **Disposition** | Authorized laboratory simulation. Closed, no compromise |
 | **Detection** | Wazuh rule 100100, level 10 |
 | **Date** | 24 December 2026, 09:39:52 to 09:40:06 UTC |
-| **Asset** | `lab-win-01`, Wazuh agent 002, standalone Windows workstation |
+| **Asset** | `lab-win-01`, Wazuh agent `windows-agent`, standalone Windows workstation |
 | **Account** | `LAB-WIN-01\SOC-Lab-Test`, a local test account |
 | **ATT&CK** | T1110.001 Password Guessing, Credential Access |
 

@@ -15,7 +15,7 @@ If you find a vulnerability in the code, or sensitive data that should not be he
 ## Data left out
 
 - The 24-hour logon baseline rows, which contained a personal account identifier. Only counts are published.
-- The real hostnames, endpoint IP address and account SID, which are replaced with fixed pseudonyms.
+- The real hostnames, endpoint IP address, account SID, Wazuh agent ID and logon session ID, which are replaced with fixed pseudonyms.
 - Wazuh configuration, credentials and enrollment keys, which were never part of the evidence set.
 
 The [evidence guide](evidence/README.md) lists every published and withheld file.

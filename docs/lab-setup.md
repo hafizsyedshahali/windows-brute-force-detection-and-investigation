@@ -2,7 +2,7 @@
 
 | Component | Role |
 |---|---|
-| Windows workstation, not domain-joined (`lab-win-01`) | Endpoint with a Wazuh agent (ID 002) reading the Security log |
+| Windows workstation, not domain-joined (`lab-win-01`) | Endpoint with a Wazuh agent (`windows-agent`) reading the Security log |
 | Wazuh manager (`lab-siem-01`) | Decoding, rules, alert storage |
 | `SOC-Lab-Test`, `SOC-Lab-Test02` | Local accounts used only for the tests |
 

@@ -1,7 +1,7 @@
 [
   {
     "timestamp": "2026-12-24T14:21:23.315+0500",
-    "agent_id": "002",
+    "agent_id": "windows-agent",
     "endpoint": "lab-win-01",
     "channel": "Security",
     "event_id": "4625",
@@ -30,7 +30,7 @@
   },
   {
     "timestamp": "2026-12-24T14:21:26.315+0500",
-    "agent_id": "002",
+    "agent_id": "windows-agent",
     "endpoint": "lab-win-01",
     "channel": "Security",
     "event_id": "4625",
@@ -59,7 +59,7 @@
   },
   {
     "timestamp": "2026-12-24T14:21:29.835+0500",
-    "agent_id": "002",
+    "agent_id": "windows-agent",
     "endpoint": "lab-win-01",
     "channel": "Security",
     "event_id": "4625",
@@ -88,7 +88,7 @@
   },
   {
     "timestamp": "2026-12-24T14:21:32.714+0500",
-    "agent_id": "002",
+    "agent_id": "windows-agent",
     "endpoint": "lab-win-01",
     "channel": "Security",
     "event_id": "4625",
@@ -117,7 +117,7 @@
   },
   {
     "timestamp": "2026-12-24T14:39:53.852+0500",
-    "agent_id": "002",
+    "agent_id": "windows-agent",
     "endpoint": "lab-win-01",
     "channel": "Security",
     "event_id": "4625",
@@ -146,7 +146,7 @@
   },
   {
     "timestamp": "2026-12-24T14:39:59.516+0500",
-    "agent_id": "002",
+    "agent_id": "windows-agent",
     "endpoint": "lab-win-01",
     "channel": "Security",
     "event_id": "4625",
@@ -175,7 +175,7 @@
   },
   {
     "timestamp": "2026-12-24T14:40:01.498+0500",
-    "agent_id": "002",
+    "agent_id": "windows-agent",
     "endpoint": "lab-win-01",
     "channel": "Security",
     "event_id": "4625",
@@ -204,7 +204,7 @@
   },
   {
     "timestamp": "2026-12-24T14:40:05.087+0500",
-    "agent_id": "002",
+    "agent_id": "windows-agent",
     "endpoint": "lab-win-01",
     "channel": "Security",
     "event_id": "4625",
@@ -233,7 +233,7 @@
   },
   {
     "timestamp": "2026-12-24T14:40:07.744+0500",
-    "agent_id": "002",
+    "agent_id": "windows-agent",
     "endpoint": "lab-win-01",
     "channel": "Security",
     "event_id": "4625",
@@ -262,7 +262,7 @@
   },
   {
     "timestamp": "2026-12-24T14:45:22.974+0500",
-    "agent_id": "002",
+    "agent_id": "windows-agent",
     "endpoint": "lab-win-01",
     "channel": "Security",
     "event_id": "4625",
@@ -291,7 +291,7 @@
   },
   {
     "timestamp": "2026-12-24T14:45:28.401+0500",
-    "agent_id": "002",
+    "agent_id": "windows-agent",
     "endpoint": "lab-win-01",
     "channel": "Security",
     "event_id": "4625",
@@ -320,7 +320,7 @@
   },
   {
     "timestamp": "2026-12-24T14:45:37.822+0500",
-    "agent_id": "002",
+    "agent_id": "windows-agent",
     "endpoint": "lab-win-01",
     "channel": "Security",
     "event_id": "4624",
@@ -352,7 +352,7 @@
   },
   {
     "timestamp": "2026-12-24T14:52:47.388+0500",
-    "agent_id": "002",
+    "agent_id": "windows-agent",
     "endpoint": "lab-win-01",
     "channel": "Security",
     "event_id": "4625",
@@ -381,7 +381,7 @@
   },
   {
     "timestamp": "2026-12-24T14:52:52.177+0500",
-    "agent_id": "002",
+    "agent_id": "windows-agent",
     "endpoint": "lab-win-01",
     "channel": "Security",
     "event_id": "4625",
@@ -410,7 +410,7 @@
   },
   {
     "timestamp": "2026-12-24T14:52:56.358+0500",
-    "agent_id": "002",
+    "agent_id": "windows-agent",
     "endpoint": "lab-win-01",
     "channel": "Security",
     "event_id": "4625",
@@ -439,7 +439,7 @@
   },
   {
     "timestamp": "2026-12-24T14:55:21.936+0500",
-    "agent_id": "002",
+    "agent_id": "windows-agent",
     "endpoint": "lab-win-01",
     "channel": "Security",
     "event_id": "4625",
@@ -468,7 +468,7 @@
   },
   {
     "timestamp": "2026-12-24T14:55:24.253+0500",
-    "agent_id": "002",
+    "agent_id": "windows-agent",
     "endpoint": "lab-win-01",
     "channel": "Security",
     "event_id": "4625",
@@ -497,7 +497,7 @@
   },
   {
     "timestamp": "2026-12-24T18:08:26.544+0500",
-    "agent_id": "002",
+    "agent_id": "windows-agent",
     "endpoint": "lab-win-01",
     "channel": "Security",
     "event_id": "4625",
@@ -526,7 +526,7 @@
   },
   {
     "timestamp": "2026-12-24T18:08:28.431+0500",
-    "agent_id": "002",
+    "agent_id": "windows-agent",
     "endpoint": "lab-win-01",
     "channel": "Security",
     "event_id": "4625",
@@ -555,7 +555,7 @@
   },
   {
     "timestamp": "2026-12-24T18:08:29.708+0500",
-    "agent_id": "002",
+    "agent_id": "windows-agent",
     "endpoint": "lab-win-01",
     "channel": "Security",
     "event_id": "4625",
@@ -584,7 +584,7 @@
   },
   {
     "timestamp": "2026-12-24T18:08:33.491+0500",
-    "agent_id": "002",
+    "agent_id": "windows-agent",
     "endpoint": "lab-win-01",
     "channel": "Security",
     "event_id": "4625",
@@ -613,7 +613,7 @@
   },
   {
     "timestamp": "2026-12-24T18:08:35.689+0500",
-    "agent_id": "002",
+    "agent_id": "windows-agent",
     "endpoint": "lab-win-01",
     "channel": "Security",
     "event_id": "4625",

@@ -14,7 +14,7 @@ Custom Wazuh rule 100100 generated a level 10 alert.
 ## 2. Affected Assets
 
 - Endpoint: lab-win-01
-- Agent ID: 002
+- Agent ID: windows-agent
 - Account: SOC-Lab-Test
 - Domain: LAB-WIN-01
 - Source IP: 127.0.0.1

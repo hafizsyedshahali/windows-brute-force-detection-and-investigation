@@ -119,7 +119,7 @@ On Windows PowerShell, set `$env:PYTHONPATH = "src"` first, use `python`, and pu
 
 ## Evidence and privacy
 
-The original files stay private and unmodified. Published copies use fixed pseudonyms for hostnames, the endpoint address and the account SID, so events still correlate. The 24-hour logon baseline is published only as counts. CI verifies the public hashes and scans the full history for secrets, email addresses, private IP addresses and account SIDs.
+The original files stay private and unmodified. Published copies use fixed pseudonyms for hostnames, the endpoint address, the account SID, the Wazuh agent ID and one logon session ID, so events still correlate. The 24-hour logon baseline is published only as counts. CI verifies the public hashes and scans the full history for secrets, email addresses, private IP addresses and account SIDs.
 
 ## Lessons learned
 

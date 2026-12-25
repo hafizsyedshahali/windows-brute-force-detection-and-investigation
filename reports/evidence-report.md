@@ -34,7 +34,7 @@ Note on "Four failures, initial detection test": Rule 100100 was probably not lo
 | Field | Value |
 |---|---|
 | Classification | Potential Password Guessing |
-| Endpoint | lab-win-01 (agent 002) |
+| Endpoint | lab-win-01 (agent windows-agent) |
 | Account | LAB-WIN-01\\SOC-Lab-Test |
 | Source IP | 127.0.0.1 |
 | Logon type | 2 |

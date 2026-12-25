@@ -48,5 +48,7 @@ Each value was replaced everywhere with one fixed pseudonym, so events still cor
 | Manager hostname | `lab-siem-01` |
 | Endpoint IP address | `192.0.2.10` (documentation range) |
 | Test account SID prefix | `S-1-5-21-1111111111-2222222222-3333333333` |
+| Wazuh agent ID | `windows-agent` |
+| Logon session ID of the test account | `0x1111111` |
 
-Unchanged: test account names (`SOC-Lab-Test`, `SOC-Lab-Test02`), Wazuh agent ID, record IDs, timestamps, status codes, logon types and the loopback source address. Running the original scripts on the sanitized alerts gives the same reports as the originals, apart from the pseudonyms and the generation time.
+Unchanged: test account names (`SOC-Lab-Test`, `SOC-Lab-Test02`), record IDs, timestamps, status codes, logon types and the loopback source address. Running the original scripts on the sanitized alerts gives the same reports as the originals, apart from the pseudonyms and the generation time.
